@@ -1,28 +1,63 @@
 package se.iths.joakim.projekt2vg;
 
-public class Scanner implements UI {
+import java.util.Scanner;
 
-    private java.util.Scanner scanner = new java.util.Scanner(System.in);
+public class ScannerUI implements UI {
+
+    private Scanner scanner = new Scanner(System.in);
 
     @Override
     public String menu() {
 
-        System.out.println("Välj ett alternativ mellan 1-4");
-        System.out.println("1: Lägg till en produkt");
-        System.out.println("2: Visa alla produkter");
-        System.out.println("3: Visa information");
-        System.out.println("4: Avsluta");
+        info("Välj ett alternativ mellan 1-4");
+        info("1: Lägg till en produkt");
+        info("2: Visa alla produkter");
+        info("3: Visa information");
+        info("4: Avsluta");
+        info("Val: ");
 
         return scanner.nextLine();
     }
 
     @Override
     public String prompt(String message) {
-        return "";
+        System.out.println(message);
+        return scanner.nextLine();
     }
 
     @Override
     public void info(String message) {
         System.out.println(message);
     }
+
+    public Computer createComputer() {
+        info("Du vill lägga till en dator, vänligen skriv följande info:");
+        String articleNumber = prompt("Artikelnummer: ");
+        String title = prompt("Titel: ");
+        String price = prompt("Pris: ");
+        String description = prompt("Beskrivning: ");
+
+        return new Computer(articleNumber, title, price, description);
+    }
+
+    public Phone createPhone() {
+        info("Du vill lägga till en telefon, vänligen skriv följande info:");
+        String articleNumber = prompt("Artikelnummer: ");
+        String title = prompt("Titel: ");
+        String price = prompt("Pris: ");
+        String description = prompt("Beskrivning: ");
+
+        return new Phone(articleNumber, title, price, description);
+    }
+
+    public Television createTelevision() {
+        info("Du vill lägga till en TV, vänligen skriv följande info:");
+        String articleNumber = prompt("Artikelnummer: ");
+        String title = prompt("Titel: ");
+        String price = prompt("Pris: ");
+        String description = prompt("Beskrivning: ");
+
+        return new Television(articleNumber, title, price, description);
+    }
+
 }
