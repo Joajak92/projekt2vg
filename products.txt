@@ -1,3 +1,1 @@
-Dator;1234;HP3000;9999;Super snabb dator
-Telefon;0000;iPhone 17 PRO;16999;Senaste iPhone
-Telefon;5555;;9999;iPhone 3
+
